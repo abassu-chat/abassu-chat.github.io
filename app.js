@@ -18,7 +18,7 @@ function report(err){
 }
 function signout(){
  controller?.abort();sequence++;sessionStorage.removeItem('session');token=null;data={chats:[],projects:[]};
- modal.close();space.hidden=true;$('#gate').hidden=false;
+ modal.close();space.classList.remove('drawer','closed');space.hidden=true;$('#gate').hidden=false;
  for(const el of ['#dialogue','#folders','#recents','#content','#crumb','#account strong','.avatar'])$(el).replaceChildren();
  field.value='';$('#auth').reset();$('#authError').textContent='';chat=project=null;online=false;style='primal';setTheme(false);
 }
@@ -69,7 +69,7 @@ function sidebar(){
  $('#edit').onclick=()=>{if(canSwitch())current?editChat(current):editProject(folder)};
  $('#account strong').textContent=data.login;$('.avatar').textContent=data.login[0].toUpperCase();
 }
-async function refresh(){data=await request('/state');sidebar()}
+async function refresh(){const session=token,next=await request('/state');if(session!==token)return;data=next;sidebar()}
 function fresh(id=null){
  if(!canSwitch())return;
  ++sequence;project=id;chat=null;field.value='';online=false;style='primal';space.classList.remove('drawer');$('main').classList.add('fresh');
@@ -91,7 +91,7 @@ $('#auth').onsubmit=async e=>{
  e.preventDefault();$('#authError').textContent='';$('#enter').disabled=$('#mode').disabled=true;
  try{
   const result=await request('/auth/'+(register?'register':'login'),'POST',{login:$('#login').value.trim(),password:$('#password').value,invite:$('#invite').value.trim()});
-  token=result.token;sessionStorage.setItem('session',token);e.target.reset();$('#password').type='password';if(register)$('#mode').click();
+  token=result.token;sessionStorage.setItem('session',token);e.target.reset();$('#password').type='password';$('#eye').innerHTML=icon('eye');if(register)$('#mode').onclick();
   await enter();
  }catch(err){$('#authError').textContent=err.message}
  finally{$('#enter').disabled=$('#mode').disabled=false}
