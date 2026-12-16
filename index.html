@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://endeared-railroad-scored.ngrok-free.dev; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Abassu Chat</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css">
+<script src="lib/purify.min.js" defer></script><script type="module" src="app.js"></script>
+</head>
+<body>
+<section id="gate">
+ <div class="art">
+  <div class="brand"><img src="mark.svg" alt="">Abassu Chat</div>
+  <div class="headline"><h1>Место для<br><em>своих мыслей.</em></h1><p>Обсуждайте идеи, изучайте материалы<br>и возвращайтесь к своим проектам.</p></div>
+  <svg class="land" aria-hidden="true" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+   <circle cx="522" cy="298" r="115" fill="#db7248"/>
+   <path fill="#e1cfb1" d="M0 180Q132 190 320 331T800 238V600H0"/>
+   <path fill="#bcbda2" d="M0 357C166 344 279 449 430 376S650 225 800 223V600H0"/>
+   <path fill="#929d80" d="M0 267C203 274 283 433 488 430S656 355 800 350V600H0"/>
+   <path fill="#697e62" d="M0 425Q231 514 478 443T800 372V600H0"/>
+   <path fill="#3c5446" d="M0 383C170 383 366 595 800 478V600H0"/>
+   <g id="curves" fill="none" stroke="#fbf4df" stroke-width="1" opacity=".31"></g>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+   <path fill="#fff" opacity=".13" filter="url(#grain)" d="M0 0H800V600H0z"/>
+  </svg>
+ </div>
+ <div class="access">
+  <form id="auth">
+   <div class="brand"><img alt="" src="mark.svg">Abassu Chat</div>
+   <h2 id="heading">С возвращением</h2>
+   <p id="subtitle">Войдите, чтобы продолжить разговор.</p>
+   <label>Логин<input required id="login" name="username" minlength="3" maxlength="32" autocomplete="username" pattern="[a-zA-Z0-9._\-]{3,32}" title="Латинские буквы, цифры, точка, дефис или подчёркивание" placeholder="Ваш логин"></label>
+   <label>Пароль<span class="pass"><input required type="password" id="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="Ваш пароль"><button id="eye" type="button" aria-label="Показать пароль" data-i="eye"></button></span></label>
+   <label id="code" hidden>Приглашение<input id="invite" autocomplete="off" placeholder="Одноразовый код"></label>
+   <p role="alert" class="error" id="authError"></p>
+   <button id="enter" class="primary">Войти</button>
+   <button type="button" id="mode">Регистрация по приглашению</button>
+  </form>
+ </div>
+</section>
+<div id="space" hidden>
+ <div id="veil"></div>
+ <aside>
+  <div class="bar"><div class="brand"><img alt="" src="mark.svg">Abassu</div><button data-i="panel-left" aria-label="Свернуть меню" class="collapse"></button></div>
+  <button id="new" class="nav"><span data-i="plus"></span>Новый чат</button>
+  <button id="find" class="nav"><span data-i="search"></span>Поиск чатов</button>
+  <div id="sideList">
+   <div class="kicker">Проекты<button id="projectAdd" data-i="folder-plus" aria-label="Создать проект"></button></div>
+   <div id="folders"></div>
+   <div class="kicker">Чаты</div><div id="recents"></div>
+  </div>
+  <button id="account"><span class="avatar"></span><strong></strong><span data-i="settings-2"></span></button>
+ </aside>
+ <main>
+  <header><button class="collapse" data-i="panel-left" aria-label="Открыть меню"></button><span id="crumb"></span><button id="edit" data-i="ellipsis" aria-label="Изменить чат"></button>
+  <div class="right"><button id="theme" data-i="moon" aria-label="Сменить тему"></button><button id="topNew" data-i="square-pen" aria-label="Новый чат"></button></div></header>
+  <div id="stream"><div id="dialogue"></div></div>
+  <div id="writer">
+   <div class="welcome"><img src="mark.svg" alt=""><h1>Что обсудим?</h1></div>
+   <div id="box">
+    <textarea id="input" placeholder="Напишите Абассу…" aria-label="Сообщение" rows="1" maxlength="10000"></textarea>
+    <div class="tools">
+     <button id="style" aria-haspopup="true"></button>
+     <button id="web" aria-pressed="false" title="Поиск по тексту текущего сообщения"><span data-i="globe"></span>Интернет</button>
+     <button id="send" disabled data-i="arrow-up" aria-label="Отправить"></button>
+     <div id="styles" hidden>
+      <button data-value="primal"><span data-i="leaf"></span><span>Primal<small>Стиль сообщества и материалы лекций</small></span></button>
+      <button data-value="normal"><span data-i="message-square"></span><span>Обычный<small>Универсальный помощник</small></span></button>
+     </div>
+    </div>
+   </div>
+   <div id="hint">Abassu может ошибаться. Проверяйте важную информацию.</div>
+  </div>
+ </main>
+</div>
+<dialog id="modal"><div class="bar"><h2></h2><button data-i="x" aria-label="Закрыть" id="close"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
