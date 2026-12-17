@@ -107,7 +107,12 @@ small,#hint{font-size:12px;font-weight:500;color:var(--mute);display:block}
 .md a,.sources a{color:var(--clay)}
 .sources{font-size:13px;margin:12px 0}
 .sources summary{cursor:pointer;color:var(--mute)}
-.sources a{display:block;margin-top:7px;overflow-wrap:anywhere}
+.source-row{margin-top:8px;padding:8px 12px;border-left:2px solid var(--hair);line-height:1.55;overflow-wrap:anywhere}
+.source-row:focus{outline:none;border-color:var(--clay);background:var(--panel)}
+.source-kind{display:block;color:var(--mute);font-size:12px}
+.snippet{margin-top:4px}
+.answer .citation{margin:0 1px;padding:1px 4px;color:var(--clay);background:var(--panel);font-size:.82em;vertical-align:baseline;border-radius:5px}
+.answer .citation:hover{background:var(--accent)}
 .answer button{padding:5px;color:var(--mute);margin-right:8px}
 .answer button .i{width:16px}
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--hair);border-radius:23px;width:min(440px,100% - 28px);padding:22px;box-shadow:var(--shadow);max-height:85dvh}

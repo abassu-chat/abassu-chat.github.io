@@ -152,7 +152,31 @@ function turn(item){
   if(item.partial)answer.append(node('small','','Ответ прерван'));
   if(item.sources?.length){
    const links=node('details','sources');links.append(node('summary','','Источники · '+item.sources.length));
-   item.sources.forEach((s,i)=>{if(!/^https?:\/\//i.test(s.url))return;const a=node('a','',(i+1)+'. '+s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)});answer.append(links)
+   const entries=item.sources.map((s,i)=>{
+    const row=node('div','source-row'),web=/^https?:\/\//i.test(s.url);
+    const label=node(web?'a':'strong','',(i+1)+'. '+s.title);
+    if(web){label.href=s.url;label.target='_blank';label.rel='noopener noreferrer'}
+    row.tabIndex=-1;row.append(label);
+    if(s.kind)row.append(node('span','source-kind',s.kind));
+    if(s.snippet)row.append(node('div','snippet',s.snippet));
+    links.append(row);return row
+   });
+   answer.append(links);
+   const walker=document.createTreeWalker(md,NodeFilter.SHOW_TEXT),texts=[];
+   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('code,pre,a'))texts.push(walker.currentNode);
+   for(const t of texts){
+    const parts=t.data.split(/(\[\d{1,2}\])/g);
+    if(parts.length<2)continue;
+    t.replaceWith(...parts.map((part,k)=>{
+     if(k%2===0)return part;
+     const i=Number(part.slice(1,-1))-1,row=entries[i];
+     if(!row)return part;
+     const ref=node('button','citation',part);
+     ref.title=item.sources[i].title;ref.setAttribute('aria-label','Источник '+(i+1)+' — '+ref.title);
+     ref.onclick=()=>{links.open=true;row.focus({preventScroll:true});row.scrollIntoView({block:'nearest'})};
+     return ref
+    }))
+   }
   }
   for(const [name,title,act] of [['copy','Скопировать ответ',async()=>{try{await navigator.clipboard.writeText(item.answer);toast('Ответ скопирован')}catch{toast('Выделите текст для копирования')}}],['pencil','Вернуть вопрос в поле ввода',()=>{if(canSwitch()){field.value=item.text;resize();field.focus()}}]]){
    const b=node('button','');b.title=title;b.setAttribute('aria-label',title);b.innerHTML=icon(name);b.onclick=act;answer.append(b)
