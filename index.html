@@ -25,8 +25,8 @@
 <meta name="twitter:description" content="Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.">
 <meta name="twitter:image" content="https://abassu-chat.github.io/preview.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://abassu-chat.github.io/#site","name":"Abassu Chat","alternateName":"Абассу Чат","url":"https://abassu-chat.github.io/","inLanguage":"ru"},{"@type":"WebApplication","@id":"https://abassu-chat.github.io/#app","name":"Abassu Chat","url":"https://abassu-chat.github.io/","inLanguage":"ru","applicationCategory":"CommunicationApplication","operatingSystem":"Web","featureList":["Режим Primal","Обычный режим","Поиск в интернете","Проекты и поиск по чатам"],"image":"https://abassu-chat.github.io/preview.png","description":"Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению."},{"@type":"WebPage","@id":"https://abassu-chat.github.io/#page","url":"https://abassu-chat.github.io/","name":"Abassu Chat — ИИ-чат с режимом Primal и поиском в интернете","description":"Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.","inLanguage":"ru","isPartOf":{"@id":"https://abassu-chat.github.io/#site"},"image":"https://abassu-chat.github.io/preview.png","mainEntity":{"@id":"https://abassu-chat.github.io/#app"}}]}</script>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css?v=2">
-<script src="lib/purify.min.js" defer></script><script type="module" src="app.js"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css?v=3">
+<script src="lib/purify.min.js" defer></script><script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <section id="gate">
@@ -85,7 +85,8 @@
     <textarea id="input" placeholder="Напишите Абассу…" aria-label="Сообщение" rows="1" maxlength="10000"></textarea>
     <div class="tools">
      <button id="style" aria-haspopup="true"></button>
-     <button id="web" aria-pressed="false" title="Поиск по тексту текущего сообщения"><span data-i="globe"></span>Интернет</button>
+     <button id="think" aria-pressed="true" aria-label="Подумать" title="Дать модели больше времени на проверку ответа"><span data-i="sparkles"></span><span>Подумать</span></button>
+     <button id="web" aria-pressed="false" aria-label="Интернет" title="Поиск по тексту текущего сообщения"><span data-i="globe"></span><span>Интернет</span></button>
      <button id="send" disabled data-i="arrow-up" aria-label="Отправить"></button>
      <div id="styles" hidden>
       <button data-value="primal"><span data-i="leaf"></span><span>Primal<small>Стиль сообщества и материалы лекций</small></span></button>

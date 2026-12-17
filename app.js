@@ -5,6 +5,8 @@ const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const node=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const field=$('#input'),modal=$('#modal'),content=$('#content'),space=$('#space'),stream=$('#stream');
 let token=sessionStorage.getItem('session'),data={chats:[],projects:[]},style='primal',online=false,register=false,project=null,chat=null,busy=false,controller,notice,sequence=0;
+let thinking=true;
+try{thinking=localStorage.getItem('abassu.thinking')!=='off'}catch{}
 const mobile=()=>matchMedia('(max-width:800px)').matches;
 const setTheme=v=>{document.documentElement.classList.toggle('dark',v);$('#theme').innerHTML=icon(v?'sun':'moon')};
 function toast(text){
@@ -38,13 +40,14 @@ async function request(path,method='GET',body,signal){
 function updateStyle(){
  $('#style').innerHTML=icon(style==='primal'?'leaf':'message-square')+(style==='primal'?'Primal':'Обычный')+icon('chevron-down');
  document.querySelectorAll('#styles button').forEach(e=>e.classList.toggle('active',e.dataset.value===style));
+ $('#think').setAttribute('aria-pressed',String(thinking));
  $('#web').setAttribute('aria-pressed',String(online));
  $('#hint').textContent=online?'Для поиска текст этого сообщения передаётся поисковым системам.':'Abassu может ошибаться. Проверяйте важную информацию.';
 }
 function resize(){field.style.height='auto';field.style.height=field.scrollHeight+'px';$('#send').disabled=!busy&&!field.value.trim()}
 function lock(v){
  busy=v;$('#send').innerHTML=icon(v?'square':'arrow-up');$('#send').setAttribute('aria-label',v?'Остановить':'Отправить');
- $('#style').disabled=$('#web').disabled=v;$('#styles').hidden=true;resize()
+ $('#style').disabled=$('#web').disabled=$('#think').disabled=v;$('#styles').hidden=true;resize()
 }
 function canSwitch(){if(!busy)return true;toast('Сначала остановите ответ');return false}
 function row(name,symbol,onClick,edit,selected){
@@ -142,7 +145,7 @@ function markdown(el,text){
 }
 function turn(item){
  const root=$('#dialogue'),ask=node('div','ask',item.text),answer=node('div','answer'),md=node('div','md');
- answer.innerHTML='<div class="reply-label"><img alt="" src="mark.svg">Abassu <small>'+(item.style==='primal'?'Primal':'Обычный')+'</small></div>';
+ answer.innerHTML='<div class="reply-label"><img alt="" src="mark.svg">Abassu <small>'+(item.style==='primal'?'Primal':'Обычный')+(item.thinking?' · Размышление':'')+'</small></div>';
  answer.append(md);root.append(ask,answer);
  const finish=()=>{
   markdown(md,item.answer);
@@ -170,11 +173,12 @@ async function send(){
  const text=field.value.trim();if(!text)return;
  ++sequence;const current=sequence;
  controller=new AbortController();lock(true);field.value='';resize();$('main').classList.remove('fresh');
- const item={text,style,answer:'',sources:[]},view=turn(item);
+ const item={text,style,thinking,answer:'',sources:[]},view=turn(item);
  view.md.textContent='Подключаюсь…';stream.scrollTop=stream.scrollHeight;
- let done=false;
+ let done=false,timer;
+ const stopTimer=()=>{clearInterval(timer);timer=undefined};
  try{
-  const res=await request('/ask','POST',{text,chat,project,style,web:online},controller.signal);
+  const res=await request('/ask','POST',{text,chat,project,style,web:online,thinking},controller.signal);
   const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
   while(true){
    const part=await reader.read();if(part.done)break;
@@ -185,7 +189,11 @@ async function send(){
     const r=JSON.parse(line);
     if(r.error)throw Error(r.error);
     if(r.status)view.md.textContent=r.status;
-    if(r.delta)item.answer+=r.delta;
+    if(r.thinking&&!timer){
+     const started=performance.now();
+     timer=setInterval(()=>{view.md.textContent='Обдумываю ответ… '+Math.floor((performance.now()-started)/1000)+' с'},1000);
+    }
+    if(r.delta){if(timer)stopTimer();item.answer+=r.delta}
     if(r.sources)item.sources=r.sources;
     if(r.done){done=true;chat=r.id;item.partial=r.partial}
    }
@@ -199,6 +207,7 @@ async function send(){
   if(!item.answer){view.remove();field.value=text;if(!chat)$('main').classList.add('fresh')}
   else item.partial=true
  }finally{
+  stopTimer();
   if(sequence===current){
    if(item.answer){view.md.style.whiteSpace='';view.finish();if(stream.scrollHeight-stream.scrollTop-stream.clientHeight<260)stream.scrollTop=stream.scrollHeight}
    if(item.answer||done){try{await refresh();if(!done&&!chat&&data.chats[0]?.title===text.replace(/\s+/g,' ').slice(0,60))chat=data.chats[0].id;sidebar()}catch(err){report(err)}}
@@ -216,6 +225,10 @@ $('#find').onclick=find;$('#projectAdd').onclick=()=>{if(canSwitch())editProject
 $('#close').onclick=()=>modal.close();
 $('#style').onclick=()=>$('#styles').hidden=!$('#styles').hidden;
 for(const el of document.querySelectorAll('#styles button'))el.onclick=()=>{style=el.dataset.value;updateStyle()};
+$('#think').onclick=()=>{
+ thinking=!thinking;updateStyle();
+ try{localStorage.setItem('abassu.thinking',thinking?'on':'off')}catch{}
+};
 $('#web').onclick=()=>{online=!online;updateStyle()};
 document.addEventListener('click',e=>{if(!$('#style').contains(e.target))$('#styles').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#styles').hidden=true;space.classList.remove('drawer')}if(!space.hidden&&!modal.open&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}});

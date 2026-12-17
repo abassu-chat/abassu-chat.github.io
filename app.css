@@ -83,8 +83,8 @@ header .collapse,.closed aside{display:none}
 .tools button{font-size:13px;font-weight:640;gap:7px}
 .tools .i{width:17px}
 #style{background:var(--panel);padding-inline:11px}
-#web{color:var(--mute)}
-#web[aria-pressed=true]{color:var(--clay);background:var(--accent)}
+#web,#think{color:var(--mute)}
+#web[aria-pressed=true],#think[aria-pressed=true]{color:var(--clay);background:var(--accent)}
 #send{margin-left:auto;background:#b34e2b;color:white;width:38px;height:38px;border-radius:13px}
 #send .i{width:22px;height:22px;stroke-width:2}
 #styles{position:absolute;bottom:46px;inset-inline-start:0;background:var(--paper);border:1px solid var(--hair);border-radius:15px;padding:6px;box-shadow:var(--shadow);width:min(310px,100%);z-index:5}
@@ -119,6 +119,13 @@ dialog .nav{margin-top:8px}
 #results{margin-top:12px;max-height:46vh;overflow:auto}
 #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:94vw;z-index:30}
 @media(max-height:700px){.headline{margin-top:7vh}.land{height:59%}.headline h1{font-size:42px}}
+@media(max-width:465px){
+ #web span:last-child{display:none}
+ #web{width:37px}
+}
+@media(max-width:355px){
+ #style .i:first-child,#think .i{display:none}
+}
 @media(max-width:800px){
  #gate{display:flex;flex-direction:column}
  .art{display:none}.access{flex:1}
