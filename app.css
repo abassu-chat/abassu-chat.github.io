@@ -23,9 +23,9 @@ svg.i{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-
 .headline{margin:clamp(55px,12vh,165px) 0 42%;position:relative}
 .headline h1{font-size:clamp(46px,min(5.5vw,9vh),105px);line-height:1}
 em{color:#a34828}
-.headline p{margin-top:24px;color:#625b4f;font-size:clamp(15px,1.14vw,20px);line-height:1.65}
+.headline p{max-width:25em;margin-top:24px;color:#625b4f;font-size:clamp(15px,1.14vw,20px);line-height:1.65}
 .access{display:grid;place-items:center;padding:36px 26px}
-#auth{width:min(366px,100%)}
+.access-body{width:min(366px,100%)}
 #auth .brand{display:none}
 #auth h2{font-size:clamp(34px,3.3vw,49px)}
 #subtitle{color:var(--mute);margin:13px 0 33px;font-size:15px}
@@ -75,7 +75,7 @@ header .collapse,.closed aside{display:none}
 .welcome{display:none;align-items:center;justify-content:center;margin:0 0 33px;gap:15px}
 .fresh .welcome{display:flex}
 .welcome img{width:50px}
-.welcome h1{font-size:clamp(35px,4.2vw,56px)}
+.welcome h2{font-size:clamp(35px,4.2vw,56px)}
 #box{background:var(--paper);border-radius:22px;border:1px solid var(--hair);box-shadow:var(--shadow);padding:18px 14px 12px}
 #box:focus-within{border-color:var(--mute)}
 #input{display:block;margin:0;background:none;resize:none;max-height:min(33vh,260px);min-height:50px;border:none;padding:0 6px;font-size:16px;line-height:1.55;border-radius:0}
@@ -135,3 +135,7 @@ dialog .nav{margin-top:8px}
  .md{font-size:17px}.answer{padding-inline:6px}
  input{font-size:16px}
 }
+.guide-link{text-align:center;margin-top:18px;font-size:13px;font-weight:650}
+.guide-link a{color:var(--clay);text-decoration:none}
+.guide-link a:hover{text-decoration:underline}
+.guide-link span{display:inline-block;margin-left:2px}

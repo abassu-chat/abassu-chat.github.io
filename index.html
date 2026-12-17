@@ -5,17 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f6">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://endeared-railroad-scored.ngrok-free.dev; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Abassu Chat</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css">
+<title>Abassu Chat — ИИ-чат с режимом Primal и поиском в интернете</title>
+<meta name="description" content="Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://abassu-chat.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Abassu Chat">
+<meta property="og:title" content="Abassu Chat — ИИ-чат с режимом Primal и поиском в интернете">
+<meta property="og:description" content="Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.">
+<meta property="og:url" content="https://abassu-chat.github.io/">
+<meta property="og:image" content="https://abassu-chat.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abassu Chat — ИИ-чат с режимом Primal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abassu Chat — ИИ-чат с режимом Primal и поиском в интернете">
+<meta name="twitter:description" content="Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.">
+<meta name="twitter:image" content="https://abassu-chat.github.io/preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://abassu-chat.github.io/#site","name":"Abassu Chat","alternateName":"Абассу Чат","url":"https://abassu-chat.github.io/","inLanguage":"ru"},{"@type":"WebApplication","@id":"https://abassu-chat.github.io/#app","name":"Abassu Chat","url":"https://abassu-chat.github.io/","inLanguage":"ru","applicationCategory":"CommunicationApplication","operatingSystem":"Web","featureList":["Режим Primal","Обычный режим","Поиск в интернете","Проекты и поиск по чатам"],"image":"https://abassu-chat.github.io/preview.png","description":"Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению."},{"@type":"WebPage","@id":"https://abassu-chat.github.io/#page","url":"https://abassu-chat.github.io/","name":"Abassu Chat — ИИ-чат с режимом Primal и поиском в интернете","description":"Обсуждайте лекции Ааджонуса Вондерпланица в режиме Primal, ищите источники и объединяйте беседы в проекты. Регистрация по приглашению.","inLanguage":"ru","isPartOf":{"@id":"https://abassu-chat.github.io/#site"},"image":"https://abassu-chat.github.io/preview.png","mainEntity":{"@id":"https://abassu-chat.github.io/#app"}}]}</script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css?v=2">
 <script src="lib/purify.min.js" defer></script><script type="module" src="app.js"></script>
 </head>
 <body>
 <section id="gate">
  <div class="art">
-  <div class="brand"><img src="mark.svg" alt="">Abassu Chat</div>
-  <div class="headline"><h1>Место для<br><em>своих мыслей.</em></h1><p>Обсуждайте идеи, изучайте материалы<br>и возвращайтесь к своим проектам.</p></div>
+  <div class="brand"><img src="mark.svg" width="37" height="37" alt="">Abassu Chat</div>
+  <div class="headline"><h1>Место для<br><em>своих мыслей.</em></h1><p>Обсуждайте лекции в режиме Primal, ищите источники в интернете и собирайте чаты в проекты.</p></div>
   <svg class="land" aria-hidden="true" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
    <circle cx="522" cy="298" r="115" fill="#db7248"/>
    <path fill="#e1cfb1" d="M0 180Q132 190 320 331T800 238V600H0"/>
@@ -29,7 +46,8 @@
   </svg>
  </div>
  <div class="access">
-  <form id="auth">
+  <div class="access-body">
+  <form id="auth" data-nosnippet>
    <div class="brand"><img alt="" src="mark.svg">Abassu Chat</div>
    <h2 id="heading">С возвращением</h2>
    <p id="subtitle">Войдите, чтобы продолжить разговор.</p>
@@ -40,9 +58,11 @@
    <button id="enter" class="primary">Войти</button>
    <button type="button" id="mode">Регистрация по приглашению</button>
   </form>
+  <p class="guide-link"><a href="/primal/">Как разбирать лекции в режиме Primal <span aria-hidden="true">↗</span></a></p>
+  </div>
  </div>
 </section>
-<div id="space" hidden>
+<div id="space" data-nosnippet hidden>
  <div id="veil"></div>
  <aside>
   <div class="bar"><div class="brand"><img alt="" src="mark.svg">Abassu</div><button data-i="panel-left" aria-label="Свернуть меню" class="collapse"></button></div>
@@ -60,7 +80,7 @@
   <div class="right"><button id="theme" data-i="moon" aria-label="Сменить тему"></button><button id="topNew" data-i="square-pen" aria-label="Новый чат"></button></div></header>
   <div id="stream"><div id="dialogue"></div></div>
   <div id="writer">
-   <div class="welcome"><img src="mark.svg" alt=""><h1>Что обсудим?</h1></div>
+   <div class="welcome"><img src="mark.svg" alt=""><h2>Что обсудим?</h2></div>
    <div id="box">
     <textarea id="input" placeholder="Напишите Абассу…" aria-label="Сообщение" rows="1" maxlength="10000"></textarea>
     <div class="tools">
